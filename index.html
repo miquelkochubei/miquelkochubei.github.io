@@ -529,7 +529,7 @@ main > section {
 .projects-and-about {
   background: radial-gradient(ellipse 38% 58% at 50% 50%, #3a4147a1, transparent);
 }
-#tau {
+#projects {
   position: relative;
   isolation: isolate;
   text-align: center;
@@ -603,14 +603,14 @@ main > section {
 .site .pattern canvas { display: block; position: absolute; }
 
 @media screen and (min-width: 921px) {
-  #tau { padding-top: clamp(32px, min(3vw, 5.5svh), 56px); }
+  #projects { padding-top: clamp(32px, min(3vw, 5.5svh), 56px); }
 }
 @media (max-width: 900px) {
   .many-tabs .viewbar button { padding-inline: 8px; gap: 6px; }
   .many-tabs .viewbar { gap: 3px; }
 }
 @media (max-width: 760px) {
-  #tau { padding: 32px 0 38px; }
+  #projects { padding: 32px 0 38px; }
   .viewbar { gap: 0; width: min(100%, 580px); }
   .viewbar button { flex: 1; flex-direction: column; gap: 6px; padding: 6px 3px 12px; height: 64px; }
   .many-tabs .viewbar { max-width: 99%; gap: 0; width: 100%; align-items: stretch; }
@@ -747,7 +747,7 @@ main > section {
   transition: background .15s, color .15s, border-color .15s;
 }
 .rail3 .ops .assemble:hover { border-color: #ffffffad; }
-:is(#tau,#study) .rail3 .ops .assemble[aria-pressed=true] { background: #f4f5f6; color: #16181a; border-color: #f4f5f6; }
+:is(#projects,#study) .rail3 .ops .assemble[aria-pressed=true] { background: #f4f5f6; color: #16181a; border-color: #f4f5f6; }
 .rail3 .ops .assemble[aria-busy=true] { cursor: progress; }
 .rail3 .ops .assemble:disabled { opacity: .55; }
 .rail3 .ops .picon { display: block; }
@@ -887,7 +887,7 @@ main > section {
   color:#aeb3b9;
   white-space:nowrap;
 }
-#tau .eda-chip button,#study .eda-chip button {
+#projects .eda-chip button,#study .eda-chip button {
   min-height:30px;
   min-width:30px;
   padding:0 9px;
@@ -896,13 +896,13 @@ main > section {
   border:1px solid #ffffff26;
   background:#2b2e33;
 }
-#tau .eda-chip button.x,#study .eda-chip button.x {
+#projects .eda-chip button.x,#study .eda-chip button.x {
   border:0;
   background:none;
   padding:0 6px;
   color:#b9bec4;
 }
-#tau .eda-chip button:hover,#study .eda-chip button:hover {
+#projects .eda-chip button:hover,#study .eda-chip button:hover {
   background:#fff;
   color:#101113;
 }
@@ -923,13 +923,13 @@ main > section {
   flex:none;
   box-shadow:0 0 0 1px #0006;
 }
-#tau .rail .chip[aria-pressed=false],#study .rail .chip[aria-pressed=false] {
+#projects .rail .chip[aria-pressed=false],#study .rail .chip[aria-pressed=false] {
   color:#80868c;
 }
 .chip[aria-pressed=false] i {
   opacity:.25;
 }
-#tau .rail .ops button[aria-pressed=true],#study .rail .ops button[aria-pressed=true] {
+#projects .rail .ops button[aria-pressed=true],#study .rail .ops button[aria-pressed=true] {
   background:#ffffff18;
   color:#fff;
 }
@@ -954,7 +954,7 @@ main > section {
   width:100%;
   padding-top:6px;
 }
-#tau:has(.drawing.eda.expanded),#study:has(.drawing.eda.expanded) {
+#projects:has(.drawing.eda.expanded),#study:has(.drawing.eda.expanded) {
   z-index:95;
 }
 body.eda-lock {
@@ -989,7 +989,7 @@ body.eda-lock {
   display:inline-block;
   flex:none;
 }
-#tau .rail .lay[aria-pressed=true],#study .rail .lay[aria-pressed=true] {
+#projects .rail .lay[aria-pressed=true],#study .rail .lay[aria-pressed=true] {
   background:#ffffff1c;
   color:#fff;
   box-shadow:inset 0 -2px 0 var(--c,#fff);
@@ -1018,20 +1018,20 @@ body.eda-lock {
   cursor:grabbing!important;
 }
 /* hardware */
-#tau [data-panel="hardware"] .viewport {
+#projects [data-panel="hardware"] .viewport {
   height:clamp(220px,min(57vw,62vh),590px);
 }
 /* The hardware viewer uses the portfolio's regular photo controls in both sizes. */
-#tau [data-panel="hardware"] .zoom-level {
+#projects [data-panel="hardware"] .zoom-level {
   color:inherit;
   padding-inline:0;
   min-width:48px;
 }
-#tau [data-panel="hardware"] .zoom-level:disabled {
+#projects [data-panel="hardware"] .zoom-level:disabled {
   background:transparent;
   cursor:default;
 }
-#tau [data-panel="hardware"] .zoom-level:not(:disabled) output {
+#projects [data-panel="hardware"] .zoom-level:not(:disabled) output {
   text-decoration:underline;
   text-underline-offset:3px;
 }
@@ -1067,7 +1067,7 @@ html:has(.hardware-fullview[open]),body:has(.hardware-fullview[open]) {
   gap:6px;
   padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
 }
-#tau [data-panel="hardware"] .hardware-fullview .viewport {
+#projects [data-panel="hardware"] .hardware-fullview .viewport {
   width:100%;
   height:auto;
   min-height:0;
@@ -1083,26 +1083,26 @@ html:has(.hardware-fullview[open]),body:has(.hardware-fullview[open]) {
   outline:1px solid #62676b;
   outline-offset:-1px;
 }
-#tau .hardware-fullview .rail {
+#projects .hardware-fullview .rail {
   width:100%;
   min-height:40px;
   gap:4px 16px;
 }
-#tau .hardware-fullview .tools3 {
+#projects .hardware-fullview .tools3 {
   flex:0 0 auto;
 }
-#tau .hardware-fullview .note {
+#projects .hardware-fullview .note {
   margin:0 auto;
 }
-#tau .hardware-fullview .rail button {
+#projects .hardware-fullview .rail button {
   min-width:40px;
   min-height:42px;
 }
-#tau .hardware-fullview .rail .zoom-level {
+#projects .hardware-fullview .rail .zoom-level {
   min-width:48px;
 }
 /* Anchor the close button to the full viewport, independent of the zoom toolbar. */
-#tau .hardware-fullview .rail .expand {
+#projects .hardware-fullview .rail .expand {
   position:fixed;
   top:max(12px,env(safe-area-inset-top,0px));
   right:max(12px,env(safe-area-inset-right,0px));
@@ -1122,37 +1122,37 @@ html:has(.hardware-fullview[open]),body:has(.hardware-fullview[open]) {
   touch-action:manipulation;
   transition:background-color .14s,color .14s,border-color .14s;
 }
-#tau .hardware-fullview .rail .expand .picon {
+#projects .hardware-fullview .rail .expand .picon {
   display:block;
   width:23px;
   height:23px;
   stroke-width:2;
   pointer-events:none;
 }
-#tau .hardware-fullview .rail .expand:is(:hover,:active) {
+#projects .hardware-fullview .rail .expand:is(:hover,:active) {
   color:var(--header-bg);
   background:#f6f7f8;
   border-color:white;
 }
-#tau .hardware-fullview .rail .expand:focus-visible {
+#projects .hardware-fullview .rail .expand:focus-visible {
   outline:2px solid white;
   outline-offset:3px;
   box-shadow:0 0 0 6px var(--header-bg);
 }
-#tau .hardware-fullview .rail {
+#projects .hardware-fullview .rail {
   flex-shrink:0;
 }
 .hardware-fullview .viewport:not(.moving) {
   cursor:default;
 }
 @media (max-width:540px),(max-height:490px) {
-  #tau .hardware-fullview .rail .expand {
+  #projects .hardware-fullview .rail .expand {
     top:max(8px,env(safe-area-inset-top,0px));
     right:max(8px,env(safe-area-inset-right,0px));
   }
 }
 @media(max-height:430px) {
-  #tau .hardware-fullview .note {
+  #projects .hardware-fullview .note {
     display:none;
   }
   .hardware-fullview .drawing {
@@ -1160,26 +1160,26 @@ html:has(.hardware-fullview[open]),body:has(.hardware-fullview[open]) {
   }
 }
 @media(max-width:370px) {
-  #tau .hardware-fullview .rail {
+  #projects .hardware-fullview .rail {
     gap:2px 5px;
   }
-  #tau .hardware-fullview .rail button {
+  #projects .hardware-fullview .rail button {
     padding-inline:6px;
     min-width:34px;
   }
-  #tau .hardware-fullview .rail .zoom-level {
+  #projects .hardware-fullview .rail .zoom-level {
     min-width:44px;
   }
-  #tau .hardware-fullview .rail .tools3,#tau .hardware-fullview .rail .ops {
+  #projects .hardware-fullview .rail .tools3,#projects .hardware-fullview .rail .ops {
     gap:2px;
   }
 }
 /* videos */
-#tau .dm-pair {
+#projects .dm-pair {
   position:relative;
   z-index:3;
 }
-#tau .dm-pair {
+#projects .dm-pair {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(18px,2vw,32px);
@@ -1187,15 +1187,15 @@ html:has(.hardware-fullview[open]),body:has(.hardware-fullview[open]) {
   margin:clamp(25px,3vw,44px) auto 32px;
   text-align:left;
 }
-#tau .dm-link {
+#projects .dm-link {
   color:var(--bright);
   text-decoration:none;
   outline-offset:5px;
 }
-#tau .dm-link:focus-visible {
+#projects .dm-link:focus-visible {
   outline:2px solid #fff;
 }
-#tau .dm-poster {
+#projects .dm-poster {
   display:grid;
   place-items:center;
   aspect-ratio:16/9;
@@ -1205,7 +1205,7 @@ html:has(.hardware-fullview[open]),body:has(.hardware-fullview[open]) {
   border-radius:4px;
   isolation:isolate;
 }
-#tau .dm-poster:after {
+#projects .dm-poster:after {
   content:"";
   position:absolute;
   inset:0;
@@ -1213,7 +1213,7 @@ html:has(.hardware-fullview[open]),body:has(.hardware-fullview[open]) {
   border-radius:inherit;
   pointer-events:none;
 }
-#tau .dm-poster img {
+#projects .dm-poster img {
   position:absolute;
   width:100%;
   height:100%;
@@ -1223,7 +1223,7 @@ html:has(.hardware-fullview[open]),body:has(.hardware-fullview[open]) {
   opacity:1;
   z-index:-1;
 }
-#tau .dm-play {
+#projects .dm-play {
   position:absolute;
   bottom:clamp(10px,1.25vw,17px);
   left:clamp(10px,1.25vw,17px);
@@ -1238,35 +1238,35 @@ html:has(.hardware-fullview[open]),body:has(.hardware-fullview[open]) {
   color:#fff;
   transition:background-color .15s,color .15s;
 }
-#tau .dm-link:is(:focus-visible,:hover) .dm-play {
+#projects .dm-link:is(:focus-visible,:hover) .dm-play {
   background:white;
   color:#101113;
 }
-#tau .dm-title {
+#projects .dm-title {
   display:flex;
   align-items:center;
   gap:9px;
   padding-top:14px;
 }
-#tau .dm-arrow {
+#projects .dm-arrow {
   color:#bbb;
 }
-#tau .dm-meta {
+#projects .dm-meta {
   display:block;
   color:#bec3c9;
   margin-top:3px;
 }
 @media(max-width:600px) {
-  #tau .dm-pair {
+  #projects .dm-pair {
     grid-template-columns:1fr;
     gap:21px;
     max-width:460px;
     margin-top:20px;
   }
-  #tau .dm-title {
+  #projects .dm-title {
     padding-top:8px;
   }
-  #tau .dm-play {
+  #projects .dm-play {
     height:40px;
     width:40px;
   }
@@ -2218,7 +2218,7 @@ THE SOFTWARE.
   --frame-width: 100%;
 }
 @media (min-width: 761px) {
-  #tau .drawing:is(.eda, [data-kind="hardware"]):not(.expanded) {
+  #projects .drawing:is(.eda, [data-kind="hardware"]):not(.expanded) {
     --frame-width: min(93%, 1000px);
   }
 }
@@ -2361,7 +2361,7 @@ THE SOFTWARE.
   </section>
 </main>
   <div class="projects-and-about">
-    <div id="tau"><div class="project many-tabs" data-proj="shield" data-eda-group="shield">
+    <div id="projects"><div class="project many-tabs" data-proj="shield" data-eda-group="shield">
   <h2 class="project-title">Arty A7 FPGA Shield</h2>
   <p class="intro">I designed a four-layer PCB that plugs into the Arty A7. I also wrote the FPGA interface for the OV5640 camera.</p>
   <div class="viewbar" role="tablist" aria-label="Arty A7 FPGA Shield views">
@@ -3465,7 +3465,15 @@ THE SOFTWARE.
 </footer>
 
 <script>(() => {
-  const cards = [...document.querySelectorAll('#tau > .project')];
+  const projects = document.getElementById('projects');
+  const cards = [...projects.querySelectorAll(':scope > .project')];
+
+  // Keep previously shared links working without adding a Back history entry.
+  function redirectOldProjectsLink() {
+    if (location.hash.toLowerCase() === '#tau') location.replace('#projects');
+  }
+  redirectOldProjectsLink();
+  window.addEventListener('hashchange', redirectOldProjectsLink);
   for (const card of cards) {
     const tabs = [...card.querySelectorAll('[role="tab"]')];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
@@ -3491,10 +3499,13 @@ THE SOFTWARE.
       });
     });
   }
-  window.goTau = () => document.getElementById('tau').scrollIntoView({
-    block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  document.getElementById('explore').addEventListener('click', () => {
+    history.replaceState(history.state, '', '#projects');
+    projects.scrollIntoView({
+      block: 'start',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
   });
-  document.getElementById('explore').addEventListener('click', window.goTau);
   const name = new URLSearchParams(location.search).get('board');
   const target = cards.find(card => card.dataset.proj === name);
   if (target && !location.hash) {
@@ -8602,7 +8613,7 @@ init()
       previousY = window.scrollY;
     });
     for (const chapter of chapters) routes.set(chapter.id, {entry, chapter});
-    page.querySelector('.return').onclick = () => { location.hash = 'tau'; };
+    page.querySelector('.return').onclick = () => { location.hash = 'projects'; };
     for (const link of links) link.onclick = event => {
       if (link.hash === location.hash) { event.preventDefault(); navigate(); }
     };
@@ -8685,7 +8696,8 @@ init()
   if (!header || !CSS.supports('overflow', 'clip')) return;
   const root = document.documentElement;
   const position = () => Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
-  let anchor = position(), away = false, queued = false;
+  // An initial jump to the projects can finish before the scroll listener is attached.
+  let anchor = location.hash === '#projects' ? 0 : position(), away = false, queued = false;
   function setAway(next, y) {
     anchor = y;
     if (away === next) return;
@@ -8725,7 +8737,7 @@ init()
 })();</script>
 <script>(()=>{
  const one=s=>document.querySelector(s);
- const projects=[...document.querySelectorAll('#tau>.project')];
+ const projects=[...document.querySelectorAll('#projects>.project')];
  const trigger=one('#projects-trigger'),jump=one('#project-jump'),header=one('.site>.personal');
  function close(focus=false){
    jump.hidden=true;trigger.setAttribute('aria-expanded','false');
@@ -8743,8 +8755,8 @@ init()
     b.type='button';num.setAttribute('aria-hidden','true');num.textContent=String(i+1).padStart(2,'0');
     b.append(num,heading.textContent);b.addEventListener('click',()=>{
       close();
+      history.replaceState(history.state,'','#projects');
       if(document.body.classList.contains('reading')){
-        history.replaceState(null,'','#tau');
         window.dispatchEvent(new Event('hashchange'));
       }
       heading.tabIndex=-1;scrollToElement(heading);
@@ -8776,7 +8788,7 @@ init()
 })();</script>
 <script>(()=>{
 function init(){
- const grid=document.querySelector('.site .pattern'),zone=document.querySelector('#tau');
+ const grid=document.querySelector('.site .pattern'),zone=document.querySelector('#projects');
  if(!zone||!grid)return requestAnimationFrame(init);
  const media=matchMedia('(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference)');
  const seams=[...zone.querySelectorAll(':scope > .project + .project')];
