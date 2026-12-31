@@ -1051,6 +1051,32 @@ body.eda-lock {
   cursor:grabbing!important;
 }
 /* hardware */
+/* Center the 1006 x 564 PCB with 225 units of panel visible on every side. */
+.photo-window { display:block; overflow:hidden; overflow:clip; position:relative; }
+#sd-hardware .paper { container-type:size; }
+#sd-hardware .photo-window {
+  position:absolute; inset:0; margin:auto; border-radius:3px;
+  --cols:1456; --rows:1014; --rotation:90deg;
+  --unit:min(100cqw / var(--cols), 100cqh / var(--rows));
+  width:calc(var(--cols) * var(--unit)); height:calc(var(--rows) * var(--unit));
+}
+/* Align each photo to the four intersections of its panel lines. The last
+   row of each 2D projection is expressed as Z at a distance of 10000 units. */
+#sd-hardware .photo-window img {
+  --panel-w:3026; --panel-h:2336; --cx:1319.007; --cy:1146.594; --turn:0deg;
+  --level:matrix3d(1.0015858,-.00382567,-.0183185,0, .00357848,1.00176951,-.03522394,0, 0,0,1,0, 0,0,0,1);
+  inset:50% auto auto 50%; width:calc(var(--unit) * var(--panel-w));
+  max-width:none; height:calc(var(--unit) * var(--panel-h)); filter:none; transform-origin:0 0;
+  transform:rotate(calc(var(--rotation) + var(--turn))) perspective(calc(10000 * var(--unit))) var(--level)
+    translate(calc(-1 * var(--cx) * var(--unit)),calc(-1 * var(--cy) * var(--unit)));
+}
+#sd-hardware img[src$="microsd-bottom.png"] {
+  --panel-w:3013; --panel-h:2325; --cx:1306.710; --cy:1151.056; --turn:180deg;
+  --level:matrix3d(1.00350216,.00435786,-.02191604,0, -.00363024,1.00544038,.03566979,0, 0,0,1,0, 0,0,0,1);
+}
+@container (orientation:portrait) {
+  #sd-hardware .photo-window { --cols:1014; --rows:1456; --rotation:0deg; }
+}
 #projects [data-panel="hardware"] .viewport {
   height:clamp(220px,min(57vw,62vh),590px);
 }
@@ -1404,6 +1430,7 @@ body.reading .site > :is(main, .projects-and-about, .pattern) { display: none; }
 }
 .fl1-context p { max-width:none; margin:0; text-wrap:pretty; }
 .fl1-context p + p { margin-top:.6em; }
+.fl1-context.usb-routing { margin-top:var(--comparison-gap); }
 .layout-source {
   white-space:nowrap; color:var(--bright); text-decoration:underline;
   text-decoration-color:var(--accent); text-underline-offset:.19em;
@@ -2931,9 +2958,9 @@ THE SOFTWARE.
 </div>
 <div class="project" data-proj="sd" data-eda-group="sd">
   <h2 class="project-title">microSD Pmod Adapter</h2>
-  <p class="intro">A microSD interface for loading neural network weights onto the Arty A7.</p>
+  <p class="intro">Cuts model load time on the Arty&nbsp;A7 from 17&nbsp;minutes to 30&nbsp;seconds.</p>
   <div class="viewbar" role="tablist" aria-label="microSD Pmod Adapter views">
-    <button type="button" role="tab" id="sd-model-tab" data-view="model" aria-controls="sd-model" aria-selected="true" tabindex="0"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1.8 21.2 7.1v10.1L12 22.4l-9.2-5.2V7.1Z M3 7.3l9 5.1 9-5.1M12 12.4v9.8"/></svg>3D Model</button><button type="button" role="tab" id="sd-layout-tab" data-view="layout" aria-controls="sd-layout" aria-selected="false" tabindex="-1"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 22 7.5 12 13 2 7.5ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></svg>PCB Layout</button><button type="button" role="tab" id="sd-schema-tab" data-view="schema" aria-controls="sd-schema" aria-selected="false" tabindex="-1"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9.3h5.4v5.4H2zM16.6 2H22v5.4h-5.4zM16.6 16.6H22V22h-5.4zM7.4 12H12M16.6 4.7H12v14.6h4.6"/></svg>Schematics</button>
+    <button type="button" role="tab" id="sd-model-tab" data-view="model" aria-controls="sd-model" aria-selected="true" tabindex="0"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1.8 21.2 7.1v10.1L12 22.4l-9.2-5.2V7.1Z M3 7.3l9 5.1 9-5.1M12 12.4v9.8"/></svg>3D Model</button><button type="button" role="tab" id="sd-hardware-tab" data-view="hardware" aria-controls="sd-hardware" aria-selected="false" tabindex="-1"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6.5h3L9 3.7h6l2 2.8h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.1"/></svg>Hardware</button><button type="button" role="tab" id="sd-layout-tab" data-view="layout" aria-controls="sd-layout" aria-selected="false" tabindex="-1"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 22 7.5 12 13 2 7.5ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></svg>PCB Layout</button><button type="button" role="tab" id="sd-schema-tab" data-view="schema" aria-controls="sd-schema" aria-selected="false" tabindex="-1"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9.3h5.4v5.4H2zM16.6 2H22v5.4h-5.4zM16.6 16.6H22V22h-5.4zM7.4 12H12M16.6 4.7H12v14.6h4.6"/></svg>Schematics</button>
   </div>
   <div class="pview" id="sd-model" data-panel="model" role="tabpanel" aria-labelledby="sd-model-tab">
   <div class="model-box" data-model="m3d-sd">
@@ -2958,6 +2985,22 @@ THE SOFTWARE.
     </div>
     <button class="edge" aria-pressed="true">Edge tilt</button>
   </div>
+</div>
+</div><div class="pview" id="sd-hardware" data-panel="hardware" role="tabpanel" aria-labelledby="sd-hardware-tab" hidden>
+  <div class="drawing" data-kind="hardware">
+  <div class="viewport" tabindex="0" role="group" aria-label="Hardware gallery. Use plus or minus to zoom and arrow keys to pan.">
+    <div class="paper"><span class="photo-window"><img loading="lazy" decoding="async" alt="microSD Pmod Adapter"></span></div>
+  </div>
+  <div class="rail">
+    <div class="ops" role="group" aria-label="Hardware photos" data-gallery-choices></div>
+    <div class="tools3">
+      <button class="minus" aria-label="Zoom out" title="Zoom out"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="zoom-level" aria-label="Reset zoom to 100%" title="Reset zoom to 100%" disabled><output>100%</output></button>
+      <button class="plus" aria-label="Zoom in" title="Zoom in"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button class="expand" data-normal="Full view" data-close="Close full view" aria-label="Full view" title="Full view" type="button" aria-haspopup="dialog" aria-controls="sd-fullview"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+  <div class="note" aria-live="polite"></div>
 </div>
 </div><div class="pview" id="sd-layout" data-panel="layout" role="tabpanel" aria-labelledby="sd-layout-tab" hidden>
   <div class="drawing eda" data-kind="pcb" data-board="eda-board-sd">
@@ -3163,6 +3206,9 @@ THE SOFTWARE.
               <figcaption>I pulled both pours back to the edge of the FL1 footprint on F.Cu and B.Cu.</figcaption>
             </figure>
           </div>
+          <div class="fl1-context usb-routing">
+            <p>I made a minor routing mistake on the USB link to the ESP32&#8209;C6. The D+ and D− traces on In2.Cu cross the 1&nbsp;mm gap between GND_USB and GND on In1.Cu, leaving the pair without a continuous ground reference.</p>
+          </div>
           <dialog id="fl1-dialog" aria-labelledby="fl1-title">
             <div class="fl1-tools">
               <span id="fl1-title">FL1 layout</span>
@@ -3195,7 +3241,7 @@ THE SOFTWARE.
         <p>My teammate Evyatar Shapira wrote the microphone interface and the logic for the 8&nbsp;×&nbsp;8 systolic array we used with our MIPS processor.</p>
         <div class="shield-demos">
           <button type="button" class="yunet-capture" aria-label="Enlarge the original YuNet face detection screenshot" aria-controls="yunet-view" aria-haspopup="dialog">
-            <img loading="lazy" id="ov5640-frame" src="mk-assets/image-15.png" width="1363" height="864" alt="FPGA Camera Studio showing one face in an OV5640 frame with an orange FPGA detection and a green PC detection." decoding="async">
+            <img loading="lazy" id="ov5640-frame" src="mk-assets/image-15.png?v=2" width="1350" height="847" alt="FPGA Camera Studio showing one face in an OV5640 frame with an orange FPGA detection and a green PC detection." decoding="async">
             <span class="yunet-caption">OV5640 feed in FPGA Camera Studio
               <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>
             </span>
@@ -3211,7 +3257,7 @@ THE SOFTWARE.
             <li><strong>Audio</strong>The microphone demo shows the estimated direction of a sound.</li>
           </ul>
         </div>
-        <dialog class="capture-dialog" id="yunet-view" aria-labelledby="yunet-view-title">
+        <dialog class="capture-dialog" id="yunet-view" style="--image-width:1350px" aria-labelledby="yunet-view-title">
           <div class="yunet-toolbar">
             <span id="yunet-view-title">YuNet on the FPGA and PC</span>
             <button type="button" data-size aria-pressed="false">Actual size</button>
@@ -3220,7 +3266,7 @@ THE SOFTWARE.
             </button>
           </div>
           <div class="yunet-scroll" tabindex="0" role="region" aria-label="Camera screenshot">
-            <img width="1363" height="864" alt="Original OV5640 capture. The FPGA reports one face at 0.53 and the PC reports one at 0.60. The confidence threshold is 0.50.">
+            <img width="1350" height="847" alt="Original OV5640 capture. The FPGA reports one face at 0.53 and the PC reports one at 0.60. The confidence threshold is 0.50.">
           </div>
         </dialog>
       </div>
@@ -3653,7 +3699,7 @@ THE SOFTWARE.
         <div>
         <h1>microSD Pmod Adapter</h1>
         
-        <p>I wanted to load neural network weights from a microSD card instead of sending them over UART. One Pmod port had enough pins for the four-bit SD bus and the card-detect switch.</p>
+        <p>Loading the neural network weights over UART took 17&nbsp;minutes. With this adapter, the Arty&nbsp;A7 reads them from a microSD card in 30&nbsp;seconds. One Pmod port was enough for the four-bit SD bus and the card-detect switch.</p>
         
           <dl><dt>Host</dt><dd>One Pmod port on the Arty A7</dd><dt>Interface</dt><dd>Four-bit SD or SPI</dd><dt>PCB</dt><dd>Four layers, 30.2&nbsp;×&nbsp;17mm</dd></dl>
         
@@ -3751,13 +3797,13 @@ THE SOFTWARE.
         <div>
         
         <h2>Transfer time</h2>
-        <p>I designed the adapter to reduce the time it takes to load the weights. I’d measure that with the same file over SD and UART.</p>
+        <p>Switching from UART to microSD saved 16 minutes and 30 seconds each time I loaded the model.</p>
         
         </div>
         
         
           <ul class="checks">
-            <li><strong>Readback</strong>Compare the data in memory with the original file.</li><li><strong>Timing</strong>Measure from the first request until the last byte reaches FPGA memory.</li>
+            <li><strong>UART</strong>17 minutes</li><li><strong>microSD</strong>30 seconds</li>
           </ul>
         
         
@@ -8346,9 +8392,11 @@ document.querySelectorAll('.model-box[data-model] .stage').forEach(stage => near
 })();</script>
 <script>(()=>{
 const one=(s,p=document)=>p.querySelector(s),all=(s,p=document)=>[...p.querySelectorAll(s)];
-const galleries={"shield":[{"src":"mk-assets/image-18.webp","alt":"Top of the assembled Arty A7 shield with USB-C, the ESP32-C6 module and four pushbuttons","caption":"Top of REV1 before the headers were installed","label":"Top"},{"src":"mk-assets/image-19.webp","alt":"Six IM73D122 microphones on the underside of the assembled Arty A7 shield","caption":"Six PDM microphones on the underside of REV1","label":"Bottom"},{"label":"Assembled","caption":"REV1 mounted on the Arty A7 with the OV5640 camera attached","alt":"The assembled Arty A7 with the white REV1 shield on top and the camera module connected on the right","frame":{"aspect":1.6,"position":"50% 68%"},"src":"mk-assets/image-20.png"}]};
+const galleries={"shield":[{"src":"mk-assets/image-18.webp","alt":"Top of the assembled Arty A7 shield with USB-C, the ESP32-C6 module and four pushbuttons","caption":"Top of REV1 before the headers were installed","label":"Top"},{"src":"mk-assets/image-19.webp","alt":"Six IM73D122 microphones on the underside of the assembled Arty A7 shield","caption":"Six PDM microphones on the underside of REV1","label":"Bottom"},{"label":"Assembled","caption":"REV1 mounted on the Arty A7 with the OV5640 camera attached","alt":"The assembled Arty A7 with the white REV1 shield on top and the camera module connected on the right","frame":{"aspect":1.6,"position":"50% 68%"},"src":"mk-assets/image-20.png"}],"sd":[{"src":"mk-assets/microsd-top.png","label":"Top","alt":"Top of the microSD adapter with socket J1, three resistors and the unpopulated J2 header footprint.","caption":"Top side with the microSD socket installed"},{"src":"mk-assets/microsd-bottom.png","label":"Bottom","alt":"Underside of the microSD adapter showing three capacitors, three resistors and the two rows of J2 through-holes.","caption":"Bottom side before the Pmod header was soldered to J2"}]};
 // One fit calculation for photo controls, panning and clicks outside the photo.
 function fitPhoto(image, box){
+ const crop = image.closest('.photo-window');
+ if(crop)return {width:crop.clientWidth, height:crop.clientHeight};
  if(image.hasAttribute("data-frame") && getComputedStyle(image).objectFit==="cover")return box;
  const ratio = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
  return {width:image.naturalWidth * ratio, height:image.naturalHeight * ratio};
@@ -8364,7 +8412,7 @@ function bindPhotoControls(view, frame, image, button, dialog){
   view.dataset.controlPosition = beside ? 'beside' : 'above';
  }
  const observer = new ResizeObserver(sync);
- for(const node of [view, frame, image, button]) observer.observe(node);
+ for(const node of [view, frame, image.closest('.photo-window') || image, button]) observer.observe(node);
  image.addEventListener('load', sync);
  dialog.addEventListener('close', sync);
  sync();
@@ -8376,8 +8424,9 @@ function bindPhotoMargins(dialog, image, close){
   if(e.target.closest('button, a, .ops, .tools3, .note, .fl1-tools, .yunet-toolbar')) return false;
   if(e.target === dialog) return true;
   if(!image.naturalWidth) return false;
-  const rect = image.getBoundingClientRect();
-  const size = fitPhoto(image, rect);
+  const surface = image.closest('.photo-window') || image;
+  const rect = surface.getBoundingClientRect();
+  const size = surface === image ? fitPhoto(image, rect) : rect;
   const dx = e.clientX - rect.left - rect.width/2;
   const dy = e.clientY - rect.top - rect.height/2;
   return Math.abs(dx) > size.width / 2 || Math.abs(dy) > size.height / 2;
@@ -8410,7 +8459,7 @@ for(const view of all('.drawing[data-kind="hardware"]')){
  const limit=(x,n)=>Math.min(n,Math.max(-n,x))
  function update(){
   const img=one('img',paper);
-  if(dialog.open&&img.naturalWidth){
+  if((dialog.open || img.closest('.photo-window')) && img.naturalWidth){
    const size=fitPhoto(img,{width:paper.clientWidth,height:paper.clientHeight});
    x=limit(x,Math.max(0,(z*size.width-frame.clientWidth)/2));
    y=limit(y,Math.max(0,(z*size.height-frame.clientHeight)/2))
