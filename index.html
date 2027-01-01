@@ -1077,6 +1077,25 @@ body.eda-lock {
 @container (orientation:portrait) {
   #sd-hardware .photo-window { --cols:1014; --rows:1456; --rotation:0deg; }
 }
+/* Match the board outlines in both IMX708 panel photos. */
+#camera-hardware .paper { container-type:size; }
+#camera-hardware .photo-window {
+  position:absolute; inset:0; margin:auto; border-radius:3px;
+  --unit:min(100cqw / 2368, 100cqh / 1856);
+  width:calc(2368 * var(--unit)); height:calc(1856 * var(--unit));
+}
+#camera-hardware .photo-window img {
+  --panel-w:3106; --panel-h:2330; --cx:1362.6774; --cy:1158.6915;
+  --level:matrix3d(1.00237558,-.00014850,.01511363,0, 0,.99875257,0,0, 0,0,1,0, 0,0,0,1);
+  inset:50% auto auto 50%; width:calc(var(--unit) * var(--panel-w));
+  max-width:none; height:calc(var(--unit) * var(--panel-h)); filter:none; transform-origin:0 0;
+  transform:perspective(calc(10000 * var(--unit))) var(--level)
+    translate(calc(-1 * var(--cx) * var(--unit)),calc(-1 * var(--cy) * var(--unit)));
+}
+#camera-hardware img[src$="imx708-fpga-side.png"] {
+  --panel-w:3111; --panel-h:2334; --cx:1358.7928; --cy:1164.2266;
+  --level:matrix3d(1.00025648,-.00140157,.00505395,0, .00034176,.99513156,.00323637,0, 0,0,1,0, 0,0,0,1);
+}
 #projects [data-panel="hardware"] .viewport {
   height:clamp(220px,min(57vw,62vh),590px);
 }
@@ -2869,7 +2888,7 @@ THE SOFTWARE.
   <h2 class="project-title">IMX708 Camera Board</h2>
   <p class="intro">Connects a Raspberry Pi Camera Module 3 to the Arty A7 through two Pmod ports.</p>
   <div class="viewbar" role="tablist" aria-label="IMX708 Camera Board views">
-    <button type="button" role="tab" id="camera-model-tab" data-view="model" aria-controls="camera-model" aria-selected="true" tabindex="0"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1.8 21.2 7.1v10.1L12 22.4l-9.2-5.2V7.1Z M3 7.3l9 5.1 9-5.1M12 12.4v9.8"/></svg>3D Model</button><button type="button" role="tab" id="camera-layout-tab" data-view="layout" aria-controls="camera-layout" aria-selected="false" tabindex="-1"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 22 7.5 12 13 2 7.5ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></svg>PCB Layout</button><button type="button" role="tab" id="camera-schema-tab" data-view="schema" aria-controls="camera-schema" aria-selected="false" tabindex="-1"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9.3h5.4v5.4H2zM16.6 2H22v5.4h-5.4zM16.6 16.6H22V22h-5.4zM7.4 12H12M16.6 4.7H12v14.6h4.6"/></svg>Schematics</button>
+    <button type="button" role="tab" id="camera-model-tab" data-view="model" aria-controls="camera-model" aria-selected="true" tabindex="0"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1.8 21.2 7.1v10.1L12 22.4l-9.2-5.2V7.1Z M3 7.3l9 5.1 9-5.1M12 12.4v9.8"/></svg>3D Model</button><button type="button" role="tab" id="camera-hardware-tab" data-view="hardware" aria-controls="camera-hardware" aria-selected="false" tabindex="-1"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6.5h3L9 3.7h6l2 2.8h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.1"/></svg>Hardware</button><button type="button" role="tab" id="camera-layout-tab" data-view="layout" aria-controls="camera-layout" aria-selected="false" tabindex="-1"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 22 7.5 12 13 2 7.5ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></svg>PCB Layout</button><button type="button" role="tab" id="camera-schema-tab" data-view="schema" aria-controls="camera-schema" aria-selected="false" tabindex="-1"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9.3h5.4v5.4H2zM16.6 2H22v5.4h-5.4zM16.6 16.6H22V22h-5.4zM7.4 12H12M16.6 4.7H12v14.6h4.6"/></svg>Schematics</button>
   </div>
   <div class="pview" id="camera-model" data-panel="model" role="tabpanel" aria-labelledby="camera-model-tab">
   <div class="model-box" data-model="m3d-camera">
@@ -2894,6 +2913,22 @@ THE SOFTWARE.
     </div>
     <button class="edge" aria-pressed="true">Edge tilt</button>
   </div>
+</div>
+</div><div class="pview" id="camera-hardware" data-panel="hardware" role="tabpanel" aria-labelledby="camera-hardware-tab" hidden>
+  <div class="drawing" data-kind="hardware">
+  <div class="viewport" tabindex="0" role="group" aria-label="Hardware gallery. Use plus or minus to zoom and arrow keys to pan.">
+    <div class="paper"><span class="photo-window"><img loading="lazy" decoding="async" alt="IMX708 Camera Board"></span></div>
+  </div>
+  <div class="rail">
+    <div class="ops" role="group" aria-label="Hardware photos" data-gallery-choices></div>
+    <div class="tools3">
+      <button class="minus" aria-label="Zoom out" title="Zoom out"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="zoom-level" aria-label="Reset zoom to 100%" title="Reset zoom to 100%" disabled><output>100%</output></button>
+      <button class="plus" aria-label="Zoom in" title="Zoom in"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button class="expand" data-normal="Full view" data-close="Close full view" aria-label="Full view" title="Full view" type="button" aria-haspopup="dialog" aria-controls="camera-fullview"><svg class="picon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+  <div class="note" aria-live="polite"></div>
 </div>
 </div><div class="pview" id="camera-layout" data-panel="layout" role="tabpanel" aria-labelledby="camera-layout-tab" hidden>
   <div class="drawing eda" data-kind="pcb" data-board="eda-board-camera">
@@ -8392,7 +8427,7 @@ document.querySelectorAll('.model-box[data-model] .stage').forEach(stage => near
 })();</script>
 <script>(()=>{
 const one=(s,p=document)=>p.querySelector(s),all=(s,p=document)=>[...p.querySelectorAll(s)];
-const galleries={"shield":[{"src":"mk-assets/image-18.webp","alt":"Top of the assembled Arty A7 shield with USB-C, the ESP32-C6 module and four pushbuttons","caption":"Top of REV1 before the headers were installed","label":"Top"},{"src":"mk-assets/image-19.webp","alt":"Six IM73D122 microphones on the underside of the assembled Arty A7 shield","caption":"Six PDM microphones on the underside of REV1","label":"Bottom"},{"label":"Assembled","caption":"REV1 mounted on the Arty A7 with the OV5640 camera attached","alt":"The assembled Arty A7 with the white REV1 shield on top and the camera module connected on the right","frame":{"aspect":1.6,"position":"50% 68%"},"src":"mk-assets/image-20.png"}],"sd":[{"src":"mk-assets/microsd-top.png","label":"Top","alt":"Top of the microSD adapter with socket J1, three resistors and the unpopulated J2 header footprint.","caption":"Top side with the microSD socket installed"},{"src":"mk-assets/microsd-bottom.png","label":"Bottom","alt":"Underside of the microSD adapter showing three capacitors, three resistors and the two rows of J2 through-holes.","caption":"Bottom side before the Pmod header was soldered to J2"}]};
+const galleries={camera:[{"src":"mk-assets/imx708-camera-side.png","label":"Top","alt":"Camera side of the IMX708 board with the camera connector and mounting holes.","caption":"Camera connector and mounting holes before the camera module was installed"},{"src":"mk-assets/imx708-fpga-side.png","label":"Bottom","alt":"FPGA side of the IMX708 board with the MC20901 bridge and two Pmod header footprints.","caption":"MC20901 bridge and Pmod footprints before the headers were installed"}],"shield":[{"src":"mk-assets/image-18.webp","alt":"Top of the assembled Arty A7 shield with USB-C, the ESP32-C6 module and four pushbuttons","caption":"Top of REV1 before the headers were installed","label":"Top"},{"src":"mk-assets/image-19.webp","alt":"Six IM73D122 microphones on the underside of the assembled Arty A7 shield","caption":"Six PDM microphones on the underside of REV1","label":"Bottom"},{"label":"Assembled","caption":"REV1 mounted on the Arty A7 with the OV5640 camera attached","alt":"The assembled Arty A7 with the white REV1 shield on top and the camera module connected on the right","frame":{"aspect":1.6,"position":"50% 68%"},"src":"mk-assets/image-20.png"}],"sd":[{"src":"mk-assets/microsd-top.png","label":"Top","alt":"Top of the microSD adapter with socket J1, three resistors and the unpopulated J2 header footprint.","caption":"Top side with the microSD socket installed"},{"src":"mk-assets/microsd-bottom.png","label":"Bottom","alt":"Underside of the microSD adapter showing three capacitors, three resistors and the two rows of J2 through-holes.","caption":"Bottom side before the Pmod header was soldered to J2"}]};
 // One fit calculation for photo controls, panning and clicks outside the photo.
 function fitPhoto(image, box){
  const crop = image.closest('.photo-window');
